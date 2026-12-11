@@ -1,24 +1,29 @@
 #include <iostream>
+#include "functions.hpp"
 
 int main() {
-    unsigned char data[] = {
-        0x39, 0x39, 0x3D, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x20, 0x40, 0x00, 0x00, 0xC8, 0xC0,
-        0x82, 0x00, 0x8D, 0xFF,
-    };
+    int size = 0;
+    std::cout << "Enter the number of elements (size <= 100): ";
+    std::cin >> size;
 
+    if (size <= 0 || size > sortUtils::N) {
+        std::cout << "Invalid array size." << std::endl;
+        return 1;
+    }
 
-    long long num1 = *reinterpret_cast<const long long*>(data);
-    float num2     = *reinterpret_cast<const float*>(data + 8);
-    float num3     = *reinterpret_cast<const float*>(data + 12);
-    short num4     = *reinterpret_cast<const short*>(data + 16);
-    short num5     = *reinterpret_cast<const short*>(data + 18);
+    int values[sortUtils::N];
+    std::cout << "Enter " << size << " integers: ";
+    for (int i = 0; i < size; ++i) {
+        std::cin >> values[i];
+    }
 
-    std::cout << num1 << "\n";
-    std::cout << num2 << "\n";
-    std::cout << num3 << "\n";
-    std::cout << num4 << "\n";
-    std::cout << num5 << "\n";
+    sortUtils::sortByExchanges(values, size);
+
+    std::cout << "Sorted array: ";
+    for (int i = 0; i < size; ++i) {
+        std::cout << values[i] << " ";
+    }
+    std::cout << std::endl;
 
     return 0;
 }
