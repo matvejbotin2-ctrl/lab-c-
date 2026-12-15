@@ -1,0 +1,70 @@
+int getFirstDigit(int x) {
+    x = abs(x);
+    while (x >= 10) {
+        x /= 10;
+    }
+    return x;
+}
+
+int getMaxDigit(int x) {
+    x = abs(x);
+    int maxD = 0;
+    while (x > 0) {
+        int digit = x % 10;
+        if (digit > maxD) {
+            maxD = digit;
+        }
+        x /= 10;
+    }
+    return maxD;
+}
+
+void task2() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+
+    for (int i = 0; i < n; ++i) {
+        cin >> a[i];
+    }
+
+    // Считаем первую и максимальную цифры один раз заранее
+    vector<int> firstDigits(n);
+    vector<int> maxDigits(n);
+    for (int i = 0; i < n; ++i) {
+        firstDigits[i] = getFirstDigit(a[i]);
+        maxDigits[i] = getMaxDigit(a[i]);
+    }
+
+    // Сортировка обменом с одновременной перестановкой во всех трёх векторах
+    for (int i = 0; i < n - 1; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            bool swapNeeded;
+            if (firstDigits[j] != firstDigits[i])
+                swapNeeded = firstDigits[j] < firstDigits[i];
+            else if (maxDigits[j] != maxDigits[i])
+                swapNeeded = maxDigits[j] < maxDigits[i];
+            else
+                swapNeeded = a[j] < a[i];
+
+            if (swapNeeded) {
+                int tmp = a[i];
+                a[i] = a[j];
+                a[j] = tmp;
+
+                int tmpFirst = firstDigits[i];
+                firstDigits[i] = firstDigits[j];
+                firstDigits[j] = tmpFirst;
+
+                int tmpMax = maxDigits[i];
+                maxDigits[i] = maxDigits[j];
+                maxDigits[j] = tmpMax;
+            }
+        }
+    }
+
+    for (int i = 0; i < n; ++i) {
+        cout << a[i] << " ";
+    }
+    cout << "\n";
+}
