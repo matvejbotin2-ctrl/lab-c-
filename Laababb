@@ -1,0 +1,45 @@
+std::cout << "Задача 2: сортировка по первой цифре, затем по наибольшей цифре, затем по значению" << std::endl;
+int n2;
+std::cout << "Введите количество чисел: ";
+std::cin >> n2;
+for (int i = 0; i < n2; i++) {
+    std::cout << "Введите число " << i + 1 << ": ";
+    std::cin >> numbers[i];
+}
+
+// Считаем ключи один раз и кладём в отдельные массивы,
+// чтобы не пересчитывать их при каждом сравнении
+int firstDigits[1000];
+int maxDigits[1000];
+for (int i = 0; i < n2; i++) {
+    firstDigits[i] = firstDigit(numbers[i]);
+    maxDigits[i] = maxDigit(numbers[i]);
+}
+
+// Сортировка обменом. Если элемент j должен стоять раньше элемента i,
+// меняем их местами — и обязательно вместе с их ключами
+for (int i = 0; i < n2 - 1; i++) {
+    for (int j = i + 1; j < n2; j++) {
+        bool swapNeeded;
+        if (firstDigits[j] != firstDigits[i])
+            swapNeeded = firstDigits[j] < firstDigits[i];
+        else if (maxDigits[j] != maxDigits[i])
+            swapNeeded = maxDigits[j] < maxDigits[i];
+        else
+            swapNeeded = numbers[j] < numbers[i];
+
+        if (swapNeeded) {
+            int tmp = numbers[i];
+            numbers[i] = numbers[j];
+            numbers[j] = tmp;
+
+            int tmpFirst = firstDigits[i];
+            firstDigits[i] = firstDigits[j];
+            firstDigits[j] = tmpFirst;
+
+            int tmpMax = maxDigits[i];
+            maxDigits[i] = maxDigits[j];
+            maxDigits[j] = tmpMax;
+        }
+    }
+}
